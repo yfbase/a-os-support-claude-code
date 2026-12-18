@@ -1,0 +1,26 @@
+#!/bin/sh
+# TinyOS PID 1: mount procfs and launch an interactive BusyBox shell.
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+export HOME=/root
+export EDITOR="${EDITOR:-vim}"
+export VISUAL="${VISUAL:-vim}"
+export TERM="${TERM:-xterm-256color}"
+if [ -f /etc/tinyos.env ]; then
+    . /etc/tinyos.env
+fi
+
+mount -t proc proc /proc
+
+echo
+echo "  TinyOS - a small x86_64 monolithic kernel running BusyBox"
+echo "  ------------------------------------------------------------------"
+echo "  Try: ls, ps, free, cat /proc/meminfo, uname -a, df, mount, poweroff"
+if [ -x /bin/vim ]; then
+    echo "  Vim is installed: try 'vim /tmp/note.txt'"
+fi
+if [ -x /bin/claude ]; then
+    echo "  Claude Code CLI is installed: try 'claude --version' or 'claude --print hi'"
+fi
+echo
+
+exec /bin/sh
